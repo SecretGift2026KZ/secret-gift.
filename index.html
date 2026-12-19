@@ -121,11 +121,24 @@
     <p class="footer-note">С теплом и любовью</p>
 </div>
 
-<script>
-    function celebrate() {
-        alert("Ура! Твой сюрприз открыт! 🎉");
+    async function celebrate() {
+        const WORKER_URL = 'https://secret-gift-notify.d-smakova.workers.dev/';
+
+        try {
+            await fetch(WORKER_URL, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    text: '⚡️ Сын открыл подарок (20 000 ₸) и нажал «Забрать подарок ❤️»'
+                })
+            });
+            alert('Ура! Твой сюрпризище открыт! 🎉');
+        }
+        catch (error) {
+            // Даже если воркер не ответит, открытка порадует сына
+            alert('Ура! Твой сюрприз открыт! 🎉');
+        }
     }
 </script>
-
-</body>
-</html>

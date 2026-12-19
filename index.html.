@@ -1,0 +1,57 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Твой секретный подарок ❤️</title>
+<style>
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f5eadf;
+  font-family: Georgia, serif;
+  color: #76513c;
+}
+.card {
+  background: white;
+  padding: 35px 25px;
+  margin: 20px;
+  border-radius: 22px;
+  text-align: center;
+  max-width: 340px;
+  box-shadow: 0 8px 30px #0001;
+}
+h1 { font-size: 30px; }
+.amount { font-size: 38px; margin: 25px 0; }
+button {
+  background: #94694e;
+  color: white;
+  border: 0;
+  padding: 17px 25px;
+  border-radius: 12px;
+  font-size: 17px;
+  cursor: pointer;
+}
+#message { display: none; margin-top: 22px; line-height: 1.6; }
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>Тебе подарок ❤️</h1>
+  <p>Я приготовила для тебя кое-что особенное.</p>
+  <div class="amount">20 000 ₸</div>
+  <p>Этот подарок просто так. Потому что ты заслуживаешь приятных сюрпризов.</p>
+  <button onclick="document.getElementById('message').style.display='block';this.style.display='none'">
+    Забрать подарок 🎁
+  </button>
+  <div id="message">
+    Ура! ❤️ Твой подарок ждёт тебя!<br>
+    Скоро с тобой свяжется отправитель.
+  </div>
+</div>
+</body>
+</html>

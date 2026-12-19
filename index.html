@@ -1,42 +1,131 @@
-export default {
-  async fetch(request, env) {
-    const corsHeaders = {
-      "Access-Control-Allow-Origin": "*",
-      "Access-Control-Allow-Methods": "POST, OPTIONS",
-      "Access-Control-Allow-Headers": "Content-Type",
-    };
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Твой подарок ❤️</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+        body {
+            background: linear-gradient(135deg, #ffe0e9 0%, #fff4e6 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            text-align: center;
+        }
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            max-width: 450px;
+            width: 100%;
+            padding: 40px 30px;
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+        }
+        .icon {
+            font-size: 50px;
+            margin-bottom: 15px;
+        }
+        h1 {
+            color: #d11a2a;
+            font-size: 28px;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        .subtitle {
+            color: #555;
+            font-size: 16px;
+            margin-bottom: 25px;
+            line-height: 1.4;
+        }
+        .gift-box {
+            font-size: 70px;
+            margin: 10px 0;
+            display: inline-block;
+            animation: bounce 2s infinite ease-in-out;
+        }
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        .amount-container {
+            margin: 25px 0;
+            padding: 20px;
+            background: #fff8f8;
+            border-radius: 20px;
+            border: 2px dashed #ffccd5;
+        }
+        .amount-label {
+            font-size: 12px;
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+        }
+        .amount {
+            color: #d11a2a;
+            font-size: 38px;
+            font-weight: 800;
+        }
+        .btn {
+            background: #d11a2a;
+            color: white;
+            border: none;
+            padding: 18px 30px;
+            font-size: 18px;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            width: 100%;
+            transition: transform 0.2s, background 0.2s;
+            box-shadow: 0 4px 15px rgba(209, 26, 42, 0.3);
+        }
+        .btn:hover {
+            background: #b51321;
+            transform: translateY(-2px);
+        }
+        .btn:active {
+            transform: scale(0.98);
+        }
+        .footer-note {
+            margin-top: 20px;
+            font-size: 12px;
+            color: #999;
+        }
+    </style>
+</head>
+<body>
 
-    if (request.method === "OPTIONS") {
-      return new Response(null, { headers: corsHeaders });
+<div class="card">
+    <div class="icon">✨</div>
+    <h1>Теве подарок!</h1>
+    <p class="subtitle">Я приготовила для тебя кое-что особенное</p>
+    
+    <div class="gift-box">🎁</div>
+
+    <div class="amount-container">
+        <div class="amount-label">Твой подарок</div>
+        <div class="amount">20 000 ₸</div>
+    </div>
+
+    <!-- Замените ссылку ниже на адрес вашей страницы, чтобы открытка заработала (если нужно поделиться) -->
+    <button class="btn" onclick="celebrate()">Забрать подарок ❤️</button>
+
+    <p class="footer-note">С теплом и любовью</p>
+</div>
+
+<script>
+    function celebrate() {
+        alert("Ура! Твой сюрприз открыт! 🎉");
     }
+</script>
 
-    if (request.method !== "POST") {
-      return new Response("OK", { status: 200, headers: corsHeaders });
-    }
-
-    const token = env.BOT_TOKEN;   // задаётся в Settings -> Variables and Secrets
-    const chatId = env.CHAT_ID;    // задаётся в Settings -> Variables and Secrets
-
-    if (!token || !chatId) {
-      return new Response(JSON.stringify({ ok: false, error: "Missing BOT_TOKEN or CHAT_ID" }), {
-        status: 500,
-        headers: { ...corsHeaders, "Content-Type": "application/json" },
-      });
-    }
-
-    const tgRes = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        chat_id: chatId,
-        text: "🎉 Сын открыл подарок (20 000 ₸) и нажал «Забрать подарок»!",
-      }),
-    });
-
-    const tgData = await tgRes.json();
-    return new Response(JSON.stringify(tgData), {
-      status: tgRes.ok ? 200 : 500,
-      headers: { ...corsHeaders, "Content-Type": "application/json" },
-    });
-  },
-};
+</body>
+</html>

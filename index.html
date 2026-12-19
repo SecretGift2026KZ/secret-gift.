@@ -1,0 +1,56 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Твой подарок ❤️</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;display:flex;align-items:center;
+ justify-content:center;padding:20px;
+ background:radial-gradient(circle at top,#fff3df,#ead6c5);
+ font-family:Georgia,serif;color:#663d35;text-align:center
+}
+.card{
+ max-width:390px;width:100%;background:#fffaf3;
+ padding:35px 24px;border-radius:28px;
+ box-shadow:0 15px 45px #70452c30;
+ border:1px solid #d9bd8c
+}
+h1{font-size:30px;margin:5px}
+.sub{font-size:16px;line-height:1.6}
+.gift{font-size:100px;margin:20px 0;animation:float 2s infinite ease-in-out}
+@keyframes float{50%{transform:translateY(-9px)}}
+.amount{font-size:42px;color:#a87935;font-weight:bold;margin:20px 0}
+button{
+ background:linear-gradient(120deg,#8b2635,#bd5260);
+ color:white;border:0;border-radius:16px;
+ padding:18px 25px;font-size:18px;width:100%;
+ cursor:pointer
+}
+#message{display:none;margin-top:25px;line-height:1.7}
+.small{font-size:12px;color:#9b8170;margin-top:22px}
+</style>
+</head>
+<body>
+<div class="card">
+ <div style="font-size:25px">✨ 🎄 ✨</div>
+ <h1>Тебе подарок!</h1>
+ <p class="sub">Я приготовила для тебя кое-что особенное ❤️</p>
+ <div class="gift">🎁</div>
+ <div class="amount">20 000 ₸</div>
+ <p class="sub">Просто так. Потому что иногда хочется радовать близких без повода.</p>
+ <button onclick="document.getElementById('message').style.display='block';this.style.display='none'">
+ Забрать подарок ❤️
+ </button>
+ <div id="message">
+  <h2>Ура! 🎉</h2>
+  Твой сюрприз открыт!<br>
+  Отправитель уже знает, что ты нажал кнопку ❤️
+ </div>
+ <div class="small">С теплом и маленьким секретом ✨</div>
+</div>
+</body>
+</html>
